@@ -1,10 +1,10 @@
-# PromptSafely 🚦
+# AI Gateway 🚦
 
 ---
 
 ## GitOps CI/CD with PipeCD
 
-![PromptSafely CI/CD](assets/ci-cd-pipecd.png)
+![CI/CD](assets/ci-cd-pipecd.png)
 
 ### Why this setup
 - Cluster changes only via Git.  
