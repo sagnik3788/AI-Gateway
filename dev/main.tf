@@ -5,7 +5,7 @@
 
 terraform {
   required_version = ">= 1.0.0"
-  
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -22,13 +22,8 @@ provider "aws" {
   region = "us-east-1"
 }
 
-# Random suffix for unique bucket name
-resource "random_id" "suffix" {
-  byte_length = 4
-}
-
 locals {
-  bucket_name = "pipecd-demo-site-${random_id.suffix.hex}"
+  bucket_name = "pipecd-demo-site-dev"
 }
 
 # ============================================
@@ -66,7 +61,7 @@ resource "aws_s3_bucket_public_access_block" "website" {
 
 resource "aws_s3_bucket_policy" "website" {
   bucket = aws_s3_bucket.website.id
-  
+
   depends_on = [aws_s3_bucket_public_access_block.website]
 
   policy = jsonencode({
@@ -90,7 +85,7 @@ resource "aws_s3_object" "index" {
   bucket       = aws_s3_bucket.website.id
   key          = "index.html"
   content_type = "text/html"
-  
+
   content = <<-HTML
     <!DOCTYPE html>
     <html lang="en">
@@ -188,7 +183,7 @@ resource "aws_s3_object" "error" {
   bucket       = aws_s3_bucket.website.id
   key          = "error.html"
   content_type = "text/html"
-  
+
   content = <<-HTML
     <!DOCTYPE html>
     <html>
