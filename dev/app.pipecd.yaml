@@ -18,7 +18,7 @@ spec:
         with:
           exitOnNoChanges: true
 
-      - name: WAIT_APPROVAL
+      # - name: WAIT_APPROVAL
       
       - name: OPENTOFU_APPLY
 
