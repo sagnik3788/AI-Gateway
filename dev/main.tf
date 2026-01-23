@@ -29,11 +29,21 @@ data "aws_subnets" "default" {
   }
 }
 
+data "aws_ami" "amazon_linux_2" {
+  most_recent = true
+  owners      = ["amazon"]
+
+  filter {
+    name   = "name"
+    values = ["amzn2-ami-hvm-*-x86_64-gp2"]
+  }
+}
+
 # ============================================
 # EC2 INSTANCE
 # ============================================
 resource "aws_instance" "demo" {
-  ami           = "ami-0c7217cdde317cfec" # Amazon Linux 2 in us-east-1
+  ami           = data.aws_ami.amazon_linux_2.id
   instance_type = "t2.micro"
   subnet_id     = data.aws_subnets.default.ids[0]
 
@@ -44,12 +54,20 @@ resource "aws_instance" "demo" {
   }
 }
 
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+}
+
 # ============================================
 # EC2 INSTANCE
 # ============================================
 resource "aws_instance" "demo" {
-  ami           = "ami-0c7217cdde317cfec" # Amazon Linux 2 in us-east-1
+  ami           = "ami-0ca285d4c2cda3300" # Amazon Linux 2 in eu-central-1
   instance_type = "t2.micro"
+  subnet_id     = data.aws_subnets.default.ids[0]
 
   tags = {
     Name        = "PipeCD Demo EC2"
