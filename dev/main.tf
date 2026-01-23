@@ -54,28 +54,6 @@ resource "aws_instance" "demo" {
   }
 }
 
-data "aws_subnets" "default" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
-  }
-}
-
-# ============================================
-# EC2 INSTANCE
-# ============================================
-resource "aws_instance" "demo" {
-  ami           = "ami-0ca285d4c2cda3300" # Amazon Linux 2 in eu-central-1
-  instance_type = "t2.micro"
-  subnet_id     = data.aws_subnets.default.ids[0]
-
-  tags = {
-    Name        = "PipeCD Demo EC2"
-    ManagedBy   = "OpenTofu-GitOps"
-    Environment = "demo"
-  }
-}
-
 # ============================================
 # OUTPUTS
 # ============================================
