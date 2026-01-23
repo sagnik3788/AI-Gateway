@@ -19,7 +19,10 @@ spec:
           exitOnNoChanges: true
       - name: OPENTOFU_APPLY
 
-      #- name: OPENTOFU_ROLLBACK
-
   planner:
     alwaysUsePipeline: true
+
+  # Enable Drift Detection
+  driftDetection:
+    enabled: true
+    ignoreFields: []
