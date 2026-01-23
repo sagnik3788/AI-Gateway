@@ -7,11 +7,10 @@ spec:
     opentofu:
       openTofuVersion: "1.9.1"
       workspace: default         
-       commandFlags:
-         plan:
-           - "-no-color"
-           - "-input=false"
-           - "-refresh=true"
+      commandFlags:
+        plan:
+          - "-no-color"
+          - "-input=false"
 
   pipeline:
     stages:
@@ -20,10 +19,7 @@ spec:
           exitOnNoChanges: true
       - name: OPENTOFU_APPLY
 
+      #- name: OPENTOFU_ROLLBACK
+
   planner:
     alwaysUsePipeline: true
-
-  # Enable Drift Detection
-  driftDetection:
-    enabled: true
-    ignoreFields: []
