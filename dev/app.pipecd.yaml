@@ -17,9 +17,16 @@ spec:
       - name: OPENTOFU_PLAN
         with:
           exitOnNoChanges: true
+
+      - name: WAIT_APPROVAL
+      
       - name: OPENTOFU_APPLY
 
       #- name: OPENTOFU_ROLLBACK
 
   planner:
     alwaysUsePipeline: true
+
+  sync:
+    enabled: true
+    autoSync: false
