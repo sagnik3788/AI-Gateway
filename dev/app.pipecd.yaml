@@ -7,10 +7,11 @@ spec:
     opentofu:
       openTofuVersion: "1.9.1"
       workspace: default         
-      commandFlags:
-        plan:
-          - "-no-color"
-          - "-input=false"
+       commandFlags:
+         plan:
+           - "-no-color"
+           - "-input=false"
+           - "-refresh=true"
 
   pipeline:
     stages:
