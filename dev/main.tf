@@ -1,6 +1,4 @@
-# ============================================
-# OpenTofu Demo - EC2 Instance
-# ============================================
+
 # Simple demo for GitOps drift detection on EC2
 
 terraform {
